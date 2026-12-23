@@ -7,8 +7,15 @@ const dotenv = require("dotenv");
 // Load environment variables from an external .env file first (outside the repo
 // on SiteGround), falling back to standard local .env locations. Existing
 // process.env entries always take precedence over values in the file.
+const nodeAppDir = path.resolve(__dirname, "../../../..");
+const nodeAppEnvLocal =
+  path.basename(nodeAppDir) === ".nodeapp"
+    ? path.join(nodeAppDir, ".env-local")
+    : null;
+
 const envCandidates = [
   process.env.ENV_FILE ? { label: "ENV_FILE", path: process.env.ENV_FILE } : null,
+  nodeAppEnvLocal ? { label: ".nodeapp/.env-local", path: nodeAppEnvLocal } : null,
   process.env.DATA_DIR
     ? { label: "DATA_DIR/.env", path: path.join(process.env.DATA_DIR, ".env") }
     : null,
