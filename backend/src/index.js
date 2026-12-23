@@ -61,7 +61,7 @@ const ALLOWED_ENV_VARS = [
   "TARGET",
 ];
 
-app.get("/api/env", (req, res) => {
+app.get("/api/runtime-config", (req, res) => {
   const env = Object.fromEntries(
     ALLOWED_ENV_VARS.map((key) => [key, process.env[key] ?? null])
   );
