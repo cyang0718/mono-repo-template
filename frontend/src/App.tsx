@@ -59,8 +59,12 @@ function App() {
               )}
             </div>
           )}
-           <a href="https://www.net2net-it.com" target="_blank">
-             <svg width="74px" height="21.57px" baseProfile="tiny" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 74 21.57" style="position: relative;">
+          <a
+            href="https://www.net2net-it.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg width="74px" height="21.57px" baseProfile="tiny" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 74 21.57" style={{ position: "relative" }}>
                  <path fill="#0071BC" d="M40.99 15.82h-9.31s-1.81-.11-1.81-2.1-.47-3.66 2.13-4.01h9.16V7.92H30.7V5.74h10.96s2.79-.34 2.79 1.99.61 4.12-2.29 4.12h-9.01v1.83h9.58l-.01 2.12-1.73.02z" />
                  <path fill="#0071BC" d="M31.7976 8.0278h-1.92v-2.28h1.92z" />
                  <path fill="#FFF" d="M31.1639 7.73h-.16V6.2h.16zM30.6997 6.3621h-.62v-.15h.62zM30.6997 6.8183h-.62v-.15h.62zM30.6997 7.2744h-.62v-.15h.62zM30.6997 7.7306h-.62v-.15h.62z" />
