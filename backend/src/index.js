@@ -19,6 +19,24 @@ app.get("/api", (req, res) => {
   res.json({ message: "Welcome to the backend API! Endpoint hit!" });
 });
 
+// Allowlisted non-secret env vars for verifying SiteGround runtime configuration.
+const ALLOWED_ENV_VARS = [
+  "SITE_URL",
+  "DATA_DIR",
+  "NODE_DISABLE_COMPILE_CACHE",
+  "APP_MESSAGE",
+];
+
+app.get("/api/env", (req, res) => {
+  const env = Object.fromEntries(
+    ALLOWED_ENV_VARS.map((key) => [key, process.env[key] ?? null])
+  );
+  res.json({
+    runningOnSiteGround: Boolean(process.env.SITE_URL || process.env.DATA_DIR),
+    env,
+  });
+});
+
 // Serve static files from frontend
 const frontendDistPath = path.join(__dirname, "../../frontend/dist");
 app.use(express.static(frontendDistPath));
