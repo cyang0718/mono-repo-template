@@ -1,6 +1,33 @@
+const fs = require("fs");
 const express = require("express");
 const cors = require("cors");
 const path = require("path");
+const dotenv = require("dotenv");
+
+// Load environment variables from an external .env file first (outside the repo
+// on SiteGround), falling back to standard local .env locations. Existing
+// process.env entries always take precedence over values in the file.
+const envCandidates = [
+  process.env.ENV_FILE ? { label: "ENV_FILE", path: process.env.ENV_FILE } : null,
+  process.env.DATA_DIR
+    ? { label: "DATA_DIR/.env", path: path.join(process.env.DATA_DIR, ".env") }
+    : null,
+  { label: "repo-root/.env", path: path.resolve(__dirname, "../../.env") },
+  { label: "cwd/.env", path: path.resolve(process.cwd(), ".env") },
+].filter(Boolean);
+
+let loadedEnvSource = null;
+for (const candidate of envCandidates) {
+  if (fs.existsSync(candidate.path)) {
+    const result = dotenv.config({ path: candidate.path, quiet: true });
+    if (!result.error) {
+      loadedEnvSource = candidate.label;
+    } else {
+      console.error(`Failed to load .env from ${candidate.label}`);
+    }
+    break;
+  }
+}
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -24,7 +51,7 @@ const ALLOWED_ENV_VARS = [
   "SITE_URL",
   "DATA_DIR",
   "NODE_DISABLE_COMPILE_CACHE",
-  "APP_MESSAGE",
+  "TARGET",
 ];
 
 app.get("/api/env", (req, res) => {
@@ -33,6 +60,9 @@ app.get("/api/env", (req, res) => {
   );
   res.json({
     runningOnSiteGround: Boolean(process.env.SITE_URL || process.env.DATA_DIR),
+    envFileSource: loadedEnvSource,
+    target: env.TARGET,
+    targetHit: env.TARGET === "HIT",
     env,
   });
 });
